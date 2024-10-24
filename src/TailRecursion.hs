@@ -24,7 +24,13 @@ import Prelude hiding (lookup,reverse)
 -- 0
 
 assoc :: Int -> String -> [(String, Int)] -> Int
-assoc def key kvs = error "TBD: assoc"
+assoc def key kvs = helper kvs def
+  where
+    helper [] acc = acc
+    helper ((k,v):rest) acc
+      | k == key  = v
+      | otherwise = helper rest acc
+
 
 --------------------------------------------------------------------------------
 
@@ -43,7 +49,11 @@ assoc def key kvs = error "TBD: assoc"
 -- []
 
 listReverseTR :: [a] -> [a]
-listReverseTR xs = error "TBD: listReverseTR"
+listReverseTR xs = helper xs []
+  where
+    helper [] acc     = acc
+    helper (y:ys) acc = helper ys (y : acc)
+
 
 -- | Double every other integer in a list,
 --   starting with the second element.
@@ -60,7 +70,15 @@ listReverseTR xs = error "TBD: listReverseTR"
 -- []
 
 doubleEveryOtherTR :: [Integer] -> [Integer]
-doubleEveryOtherTR xs = error "TBD: doubleEveryOtherTR"
+doubleEveryOtherTR xs = helper xs False []
+  where
+    helper :: [Integer] -> Bool -> [Integer] -> [Integer]
+    helper [] _ acc = acc
+    helper (y:ys) flag acc
+      | flag      = helper ys False (acc ++ [2 * y])  
+      | otherwise = helper ys True (acc ++ [y])       
+
+
 
 -- | Sum the elements of a list of `Integer`s.
 --
@@ -76,4 +94,7 @@ doubleEveryOtherTR xs = error "TBD: doubleEveryOtherTR"
 -- 36
 
 sumListTR :: [Integer] -> Integer
-sumListTR xs = error "TBD: sumListTR"
+sumListTR xs = helper xs 0
+  where
+    helper [] acc     = acc
+    helper (y:ys) acc = helper ys (acc + y)
